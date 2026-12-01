@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newcommand{\qi}{\mathrm{i}}
+\newcommand{\qj}{\mathrm{j}}
+\newcommand{\qk}{\mathrm{k}}
+\newcommand{\iu}{i}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Hh}{\mathbb{H}}
+\newcommand{\diag}{\operatorname{diag}}
+\DeclareMathOperator{\ERF}{ERF}
+\title{An axial obstruction to single-segment PH interpolation with rotation-minimizing Euler--Rodrigues frames}
+\author{Davide Colleluori\\[0.35em]\small Independent researcher\\\small \href{https://orcid.org/0009-0009-5145-5279}{ORCID 0009-0009-5145-5279}}
+\date{December 1, 2026 \quad\textbullet\quad Preprint v1.0\\[0.35em]\small\href{https://doi.org/10.5281/zenodo.24732226}{doi:10.5281/zenodo.24732226}}
+\hypersetup{pdftitle={An axial obstruction to single-segment PH interpolation with rotation-minimizing Euler--Rodrigues frames},pdfauthor={Davide Colleluori}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider interpolation of two positions and two oriented frames by a single regular spatial Pythagorean-hodograph (PH) segment of degree at most seven whose Euler--Rodrigues frame is rotation-minimizing. Universality fails even when the endpoint tangents agree. For initial frame $I$ and final frame $\diag(1,-1,-1)$, an axial displacement $\delta\qi$ is feasible exactly when $\delta>0$. With signed lift scales $A(0)=s>0$ and $A(1)=r\qi$, $r\ne0$, the necessary and sufficient condition is $105\delta=13(s^2+r^2)$. We give the complete family for fixed admissible scales, an integer polynomial certificate for $\delta=-1$, and a Lean~4 verification of the counterexample in coordinates.
+\end{abstract}
+
+\section{The interpolation problem}
+
+A spatial rigid-body motion specifies a position and an ordered orthonormal frame. For a curve with a rotation-minimizing frame, the component of the frame's angular velocity along the tangent is identically zero. Farouki, Han, Dospra and Sakkalis formulated interpolation of two positions and frames using degree-seven PH curves with rotation-minimizing Euler--Rodrigues frames as four quadratic equations with two free endpoint scales \cite[Sections~5--7]{fhds}. Farouki's survey discusses this approach in Section~7.1 alongside quintics that admit a rational rotation-minimizing frame \cite{survey}. We analyze a case with equal endpoint tangents and an axial displacement.
+
+Identify vectors in $\R^3$ with pure quaternions in the ordered basis $(\qi,\qj,\qk)$. We seek a single generator $A\in\Hh[t]$ and a curve $\gamma$ given by
+\begin{equation}
+ \gamma'(t)=A(t)\qi A(t)^*,\qquad
+ \gamma(0)=p_0,\qquad \gamma(1)=p_1,\qquad A(t)\ne0\quad (0\le t\le1).
+ \label{eq:model}
+\end{equation}
+Here $A^*$ is quaternion conjugation. The speed is $\sigma=|A|^2$. If $A$ has degree $m$ with leading coefficient $a_m$, the leading hodograph coefficient is $a_m\qi a_m^*$ with norm $|a_m|^2>0$. Consequently $\deg\gamma=2m+1$ and the degree bound is equivalent to $\deg A\le3$ in this model.
+
+The Euler--Rodrigues frame (ERF) has the columns $A\mathrm e A^*/\sigma$ for $\mathrm e=\qi,\qj,\qk$ in that order. We prescribe the two endpoint values of this frame and require it to be rotation-minimizing. Writing $U=A/\sqrt{\sigma}$, the angular velocity in moving coordinates is $2\operatorname{Im}(U^*U')$. Its tangential component is $2[A^*A']_{\qi}/\sigma$, where $[\cdot]_{\qi}$ extracts the coefficient of $\qi$. Thus the condition is the polynomial identity $[A^*A']_{\qi}\equiv0$ \cite[Sections~2--3]{fhds}.
+
+\begin{theorem}\label{thm:axial}
+Let the initial frame be $I$, the final frame be $\diag(1,-1,-1)$, and the prescribed displacement be $\delta\qi$. Fix endpoint generator values $A(0)=s$ and $A(1)=r\qi$, with $s>0$ and $r\ne0$. In the model \eqref{eq:model} with $\deg A\le3$, a regular interpolant with a rotation-minimizing ERF exists if and only if
+\begin{equation}
+ 105\delta=13(s^2+r^2).
+ \label{eq:axial}
+\end{equation}
+When the endpoint speeds are free, the feasible axial displacements are exactly those with $\delta>0$. Every such interpolant has degree seven.
+\end{theorem}
+
+In particular, $p_0=0$ and $p_1=(-1,0,0)$ with these two frames give an exact counterexample to universal interpolation in this class. We denote these data by C1.
+
+\section{Reduction of the general cubic}
+
+The unit-quaternion action on frames is a double covering of $SO(3)$. The lifts of the two prescribed frames are $\pm1$ and $\pm\qi$. Replacing $A$ by $-A$ leaves both the hodograph and the ERF invariant, so we take $A(0)=s>0$ and $A(1)=r\qi$ with $r$ an arbitrary nonzero real. This covers both relative lift signs independently of the speeds $s^2,r^2$.
+
+Let $b_j(t)=\binom{3}{j}t^j(1-t)^{3-j}$ and write $A=\sum_{j=0}^3 C_jb_j$, which represents every polynomial of degree at most three. For $B(X,Y)=[X^*Y]_{\qi}$ and $B_{ij}=B(C_i,C_j)$, expansion gives
+\begin{align*}
+[A^*A']_{\qi}={}&3B_{01}(1-t)^4+6B_{02}t(1-t)^3\\
+&+3(B_{03}+3B_{12})t^2(1-t)^2+6B_{13}t^3(1-t)+3B_{23}t^4.
+\end{align*}
+The five basis polynomials are independent. With $C_0=s$ and $C_3=r\qi$, the first two equations set the $\qi$ components of $C_1,C_2$ to zero. The last two set their scalar components to zero, since $[X^*(r\qi)]_{\qi}=r\operatorname{Re}(X)$. Hence for real $u,v,x,y$,
+\begin{equation}
+ C_1=u\qj+v\qk,\qquad C_2=x\qj+y\qk,\qquad H=3(uy-vx)-sr=0.
+ \label{eq:spin}
+\end{equation}
+This form guarantees regularity. The $\qi$ component is $rt^3$ and is nonzero for $t>0$, while $A(0)=s$. It also guarantees $\deg A=3$.
+
+For $A=a+b\qi+c\qj+d\qk$, multiplication gives
+\begin{equation*}
+ A\qi A^*=(a^2+b^2-c^2-d^2)\qi+2(ad+bc)\qj+2(bd-ac)\qk.
+\end{equation*}
+The matrix $140(\int_0^1 b_i b_j\,dt)_{i,j=0}^3$ is
+\begin{equation*}
+ \begin{pmatrix}20&10&4&1\\10&12&9&4\\4&9&12&10\\1&4&10&20\end{pmatrix},
+\end{equation*}
+using $\int_0^1t^k(1-t)^\ell\,dt=k!\ell!/(k+\ell+1)!$. Put $N=s^2+r^2$, $X=u^2+v^2$, $Y=x^2+y^2$ and $Z=ux+vy$. The integrated hodograph $\Delta=\gamma(1)-\gamma(0)$ satisfies
+\begin{align}
+70\Delta_x&=10N-6(X+Y)-9Z,\label{eq:dx}\\
+35\Delta_y&=Q=2ru+5sv+5rx+2sy,\label{eq:dy}\\
+-35\Delta_z&=P=5su-2rv+2sx-5ry.\label{eq:dz}
+\end{align}
+
+\section{Classification and construction}
+
+Write $z=u+\iu v$ and $w=x+\iu y$ in the complex plane. The transverse conditions are
+\begin{equation*}
+ P+\iu Q=(5s+2\iu r)z+(2s+5\iu r)w=0.
+\end{equation*}
+Set $D=4s^2+25r^2>0$ and $D'=25s^2+4r^2$. Solving gives
+\begin{equation}
+ w=-\frac{5s+2\iu r}{2s+5\iu r}z=\frac{-10N+21\iu sr}{D}z.
+ \label{eq:ratio}
+\end{equation}
+In particular $uy-vx=\operatorname{Im}(\overline z w)=21srX/D$. Since $sr\ne0$, equation \eqref{eq:spin} gives $X=D/63$. Taking the squared norm of \eqref{eq:ratio} and the real part of $\overline z w$ gives $Y=D'/63$ and $Z=-10N/63$. Since $D+D'=29N$, substitution into \eqref{eq:dx} yields $70\delta=26N/3$, proving \eqref{eq:axial}.
+
+Conversely, fix any $s>0$ and $r\ne0$ satisfying \eqref{eq:axial}. Choose
+\begin{equation}
+ z=\sqrt{D/63}\,e^{\iu\theta},\qquad
+ w=\frac{-10N+21\iu sr}{D}z,\qquad 0\le\theta<2\pi.
+ \label{eq:construction}
+\end{equation}
+Use the real and imaginary parts of $z,w$ in \eqref{eq:spin}. Then $H=P=Q=0$, and \eqref{eq:dx} gives the required axial displacement. Integrating \eqref{eq:model} defines the curve. The previous reduction is reversible, so \eqref{eq:construction} gives every interpolant at these fixed scales. When $\delta>0$, for example, $s=\sqrt{105\delta/26}$ and $r=\pm s$ satisfy \eqref{eq:axial}. This proves Theorem~\ref{thm:axial}.
+
+\section{An exact certificate for C1}
+
+For $\delta=-1$, let $E=10N-6(X+Y)-9Z+70$, so C1 requires $E=H=P=Q=0$. Define
+\[
+ L_P=-4ru+5sv+6sy,\qquad L_Q=4rv+5su+6sx.
+\]
+The following identity holds in the polynomial ring in $s,r,u,v,x,y$:
+\begin{equation}
+ 15srE+20NH-3L_PP+3L_QQ=10sr(105+13N).
+ \label{eq:certificate}
+\end{equation}
+The right-hand side is nonzero for admissible scales. An integer sum-of-squares certificate follows by setting $G=\lambda sr-1$ and $S=(11s)^2+(3s)^2+(11r)^2+(3r)^2$. Multiplying \eqref{eq:certificate} by $-\lambda$ and collecting terms gives
+\begin{equation*}
+ -1050=S-15\lambda srE-20\lambda NH+3\lambda L_PP-3\lambda L_QQ+10(105+13N)G.
+\end{equation*}
+At a candidate solution, $\lambda=1/(sr)$ is real and all five constraints vanish. The certificate then forces $-1050=S\ge0$.
+
+\section{Comparison with the published interpolation equations}
+
+In the notation of Farouki et al. \cite[Equations~(23)--(41)]{fhds}, write $A=\alpha+\qk\beta$. For C1, $\alpha_0=s$, $\alpha_3=\iu r$, and $\beta_0=\beta_3=0$. Choose their $\lambda=1$, $\phi=\pi/2$, and $\theta=0$. Thus $k=1$, $\ell=m=0$, and the denominator $k\sin(\phi+\theta/2)=1$. Under $\beta_1=v+\iu u$, $\beta_2=y+\iu x$, their four equations specialize to $-H=0$, \eqref{eq:dx}, $2Q=0$, and $-2P=0$ in the axial case. The factor $13/105$ arises by eliminating the two transverse equations and using the remaining spin equation. The published system supplies the general equations. The reported numerical trials supplied empirical evidence from randomly sampled frame pairs. We found neither C1 nor the axial classification stated explicitly in the sources examined.
+
+A second obstruction, C2, follows from the planar case in Remark~2 of the same article. Prescribe $A(0)=s$ and $A(1)=r\qj$, corresponding to final frame $\diag(-1,1,-1)$. Again the first two spin equations eliminate the $\qi$ components of $C_1,C_2$. Now the last two eliminate their $\qk$ components, since $[X^*(r\qj)]_{\qi}=r[X]_{\qk}$. Hence $A$ takes values in $\R+\R\qj$ and the hodograph has zero $\qj$ component. With $p_0=0$, the curve lies in $y=0$ and cannot reach $p_1=(0,1,0)$. This is an instance of the published planar mechanism, with $\alpha_3=0$ and $\beta_3=\iu r$.
+
+The conclusion for C1 concerns one segment and the ERF of its generator. The broader rational-RMF formulation permits an additional normal-plane rotation. For an angle $\psi(t)$, the tangential spin condition becomes $2[A^*A']_{\qi}/|A|^2+\psi'=0$, and the endpoint frames constrain the rotated frame. That formulation includes the quintic approach of Farouki et al. \cite{quintic} and the general classification by rotation indicatrix and quaternion core \cite{classification}. The present proof leaves feasibility for that broader class, higher degrees, and piecewise segments open. Section~8 of the survey describes a wider goal of explicit construction for arbitrary endpoint states \cite{survey}.
+
+\section*{Reproducibility and attribution}
+
+The \href{https://github.com/Concretizzare/ph-septic-erf-interpolation/tree/v1.0}{versioned companion repository} contains a standard-library Python checker of the exact polynomial identities and the Lean~4 source. The theorem \texttt{PHYS20062.c1\_no\_interpolant} formalizes C1 in real polynomial coordinates. It uses the two frame matrices at the endpoints, zero spin on the interval, and the actual coordinatewise integral of the hodograph. The Lean file concerns the negative instance C1. The proof of the complete axial classification is in Sections~2--3 above.
+
+Davide Colleluori directed the work and is responsible for this preprint. OpenAI Codex assisted with mathematical development, literature searches, exact computation, formalization, and writing. A separate OpenAI Codex session performed a read-only mathematical review and recompiled the Lean proof. This note is a preprint awaiting peer review. The manuscript is licensed under CC BY 4.0 and the companion code under Apache 2.0.
+
+\begin{thebibliography}{9}
+\bibitem{fhds} R.~T. Farouki, C.~Y. Han, P.~Dospra, and T.~Sakkalis.
+Rotation-minimizing Euler--Rodrigues rigid-body motion interpolants.
+\emph{Computer Aided Geometric Design}, 30(7):653--671, 2013.
+\href{https://doi.org/10.1016/j.cagd.2013.03.001}{doi:10.1016/j.cagd.2013.03.001}.
+
+\bibitem{survey} R.~T. Farouki.
+Rational rotation-minimizing frames---recent advances and open problems.
+\emph{Applied Mathematics and Computation}, 272:80--91, 2016.
+\href{https://doi.org/10.1016/j.amc.2015.04.122}{doi:10.1016/j.amc.2015.04.122}.
+
+\bibitem{quintic} R.~T. Farouki, C.~Giannelli, C.~Manni, and A.~Sestini.
+Design of rational rotation-minimizing rigid body motions by Hermite interpolation.
+\emph{Mathematics of Computation}, 81:879--903, 2012.
+\href{https://doi.org/10.1090/S0025-5718-2011-02519-6}{doi:10.1090/S0025-5718-2011-02519-6}.
+
+\bibitem{classification} R.~T. Farouki, G.~Gentili, C.~Giannelli, A.~Sestini, and C.~Stoppato.
+A comprehensive characterization of the set of polynomial curves with rational rotation-minimizing frames.
+\emph{Advances in Computational Mathematics}, 43:1--24, 2017.
+\href{https://doi.org/10.1007/s10444-016-9473-0}{doi:10.1007/s10444-016-9473-0}.
+\end{thebibliography}
+
+\end{document}

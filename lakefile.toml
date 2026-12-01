@@ -1,0 +1,8 @@
+name = "PHYS20062C1"
+version = "1.0.0"
+defaultTargets = []
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

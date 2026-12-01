@@ -1,0 +1,13 @@
+An axial obstruction to single-segment PH interpolation with
+rotation-minimizing Euler–Rodrigues frames
+
+Code copyright 2026 Davide Colleluori.
+The manuscript and its LaTeX source are licensed under CC BY 4.0.
+The Lean and Python sources are licensed under Apache 2.0.
+
+The Lean companion depends on Mathlib, which retains its own notices.
+https://github.com/leanprover-community/mathlib4
+
+Section 5 of the manuscript credits the planar obstruction mechanism
+in example C2 to Remark 2 of Farouki, Han, Dospra and Sakkalis (2013).
+https://doi.org/10.1016/j.cagd.2013.03.001
