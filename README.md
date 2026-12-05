@@ -29,9 +29,9 @@ lake env lean --trust=0 lean/PHYS20062C1.lean
 
 Use `SHA256SUMS` to verify the attached release assets.
 
-## AI assistance
+## Contributions and use of AI
 
-Davide Colleluori directed the work and is responsible for the preprint. OpenAI Codex assisted with the mathematical work, literature searches, exact computation, Lean formalization, and writing. A separate Codex session conducted a read-only mathematical review and independently compiled the Lean file.
+Davide Colleluori directed the project and submitted the result. OpenAI Codex agents developed the argument, the exact computations and the Lean formalization, and drafted the manuscript. A separate Codex session reviewed the mathematical argument and recompiled the Lean proof.
 
 ## Licensing and citation
 
